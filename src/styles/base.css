@@ -1,0 +1,96 @@
+/* 모든 창에 공통인 바탕. tokens.css 다음에 읽는다. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: var(--weight);
+  font-size: var(--text);
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+strong {
+  font-weight: var(--weight-strong);
+}
+
+/* 탭 창과 서랍 창은 투명한 창 위에 그린다 */
+body.tab-window,
+body.drawer-window {
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+}
+
+body.settings-window,
+body.dev-index {
+  background: var(--paper-bright);
+}
+
+body.dev-index main,
+body.settings-window main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+body.dev-index h1,
+body.settings-window h1 {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-strong);
+}
+
+body.dev-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+body.dev-index a {
+  color: var(--cat-blue);
+  font-weight: var(--weight-strong);
+}
+
+body.drawer-window #root {
+  height: 100%;
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "settings.schema.json",
+  "title": "설합 settings.json",
+  "type": "object",
+  "required": ["schemaVersion"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "anchors": {
+      "type": "object",
+      "description": "키는 모니터 구성 키. 구성마다 자리를 따로 기억한다",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["monitor", "edge", "offsetY"],
+        "properties": {
+          "monitor": { "type": "string" },
+          "edge": { "enum": ["left", "right"] },
+          "offsetY": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "open": {
+      "type": "object",
+      "properties": {
+        "mode": { "enum": ["hover", "click"], "default": "hover" },
+        "dwellMs": { "type": "integer", "minimum": 200, "maximum": 1500, "default": 500 },
+        "closeDelayMs": { "type": "integer", "minimum": 0, "maximum": 2000, "default": 400 },
+        "closeAfterLaunch": { "type": "boolean", "default": true },
+        "launchClick": { "enum": ["single", "double"], "default": "single" }
+      }
+    },
+    "tab": {
+      "type": "object",
+      "properties": {
+        "restThickness": { "type": "integer", "minimum": 6, "maximum": 24, "default": 12 },
+        "show": { "enum": ["both", "apps", "links"], "default": "both" }
+      }
+    },
+    "hotkeys": {
+      "type": "object",
+      "properties": {
+        "apps": { "type": "string", "default": "Ctrl+Alt+Space" },
+        "links": { "type": "string", "default": "Ctrl+Alt+L" }
+      }
+    },
+    "links": {
+      "type": "object",
+      "properties": {
+        "visiblePerCategory": { "type": "integer", "minimum": 3, "maximum": 12, "default": 5 },
+        "colorMark": { "enum": ["stripe", "tab", "dot"], "default": "stripe" },
+        "faceClip": { "enum": ["flower", "plain"], "default": "flower" },
+        "cardIcon": { "enum": ["site", "letter"], "default": "site" },
+        "fetchFaviconOnline": { "type": "boolean", "default": false }
+      }
+    },
+    "behavior": {
+      "type": "object",
+      "properties": {
+        "hideOnFullscreen": { "type": "boolean", "default": true },
+        "autostart": { "type": "boolean", "default": false },
+        "reduceMotion": { "type": "boolean", "default": false },
+        "sound": { "type": "boolean", "default": false }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "properties": {
+        "theme": { "type": "string", "default": "walnut" },
+        "palette": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 16,
+          "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+          "default": ["#3e7a6f", "#3d6b8c", "#44617a", "#6b5a8c", "#8c4a6b", "#a3563a", "#5a7a3a", "#6b5440"]
+        }
+      }
+    },
+    "hints": {
+      "type": "object",
+      "properties": {
+        "dwellHintShown": { "type": "integer", "minimum": 0, "default": 0 }
+      }
+    }
+  }
+}

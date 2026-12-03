@@ -1,0 +1,353 @@
+/* 설정 창 (docs/02-ux-spec.md 8절). 일반 창이고, 종이 위에 묶음별로 적는다.
+   글자는 15px보다 작게 쓰지 않는다. 노란색은 쓰지 않는다. */
+
+body.settings-window {
+  overflow-y: auto;
+}
+
+body.settings-window main.settings {
+  max-width: 720px;
+  padding: 28px 24px 48px;
+  gap: 20px;
+  word-break: keep-all;
+}
+
+.settings-section {
+  padding: 16px 20px 18px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.settings-section h2 {
+  margin: 0 0 6px;
+  font-size: var(--text-title);
+  font-weight: var(--weight-strong);
+  color: var(--ink-wood);
+}
+
+.settings-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 한 줄: 왼쪽에 이름과 설명, 오른쪽에 고치는 것 */
+.settings-row {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid var(--paper-edge);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.settings-rows > :first-child {
+  border-top: none;
+}
+
+.settings-row-text {
+  flex: 1 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-row-control {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.settings-label {
+  padding: 0;
+  font-weight: var(--weight-strong);
+}
+
+.settings-hint {
+  color: var(--ink-soft);
+}
+
+.settings-rows > .settings-hint {
+  padding-bottom: 4px;
+}
+
+.settings-note {
+  color: var(--cat-teal);
+  font-weight: var(--weight-strong);
+}
+
+.settings-problem {
+  color: var(--cat-brick);
+  font-weight: var(--weight-strong);
+}
+
+/* 고르기 (라디오) */
+.settings-choice {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.settings-choice > legend {
+  float: left;
+  width: 100%;
+}
+
+.settings-options {
+  clear: both;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.settings-option {
+  min-height: 40px;
+  padding: 6px 14px 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper-bright);
+  cursor: pointer;
+}
+
+.settings-option:has(input:checked) {
+  border-color: var(--wood-wall);
+  background: var(--wood-wall);
+  color: var(--ink-on-dark);
+}
+
+.settings-option:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.settings-option input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--paper-bright);
+}
+
+.settings-option input:focus-visible {
+  box-shadow: none;
+}
+
+/* 켜고 끄기 */
+.settings-switch {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 30px;
+  margin: 0;
+  border: 2px solid var(--ink-mute);
+  border-radius: 15px;
+  background: var(--paper-bright);
+  cursor: pointer;
+  transition: background var(--fade-ms) linear;
+}
+
+.settings-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink-mute);
+  transition: transform var(--fade-ms) linear;
+}
+
+.settings-switch:checked {
+  border-color: var(--wood-wall);
+  background: var(--wood-wall);
+}
+
+.settings-switch:checked::after {
+  background: var(--paper-bright);
+  transform: translateX(22px);
+}
+
+.settings-switch:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* 막대 */
+.settings-range {
+  width: 220px;
+  height: 30px;
+  margin: 0;
+  accent-color: var(--wood-wall);
+}
+
+.settings-range:disabled {
+  opacity: 0.5;
+}
+
+.settings-value {
+  min-width: 64px;
+  text-align: right;
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-select {
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 2px solid var(--brass-edge);
+  border-radius: 8px;
+  background: var(--paper-label);
+}
+
+/* 단축키 */
+.hotkey-button {
+  min-width: 190px;
+  border: 2px solid var(--brass-edge);
+  background: var(--paper-label);
+  font-variant-numeric: tabular-nums;
+}
+
+.hotkey-button.is-off {
+  text-decoration: line-through;
+}
+
+.hotkey-button.is-capturing {
+  border-color: var(--cat-blue);
+  background: var(--paper-bright);
+}
+
+/* 기본 색 목록 */
+.settings-palette {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.settings-palette .settings-row-text {
+  flex: none;
+}
+
+.palette-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.palette-item {
+  padding: 4px 2px 4px 6px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper-bright);
+}
+
+.palette-item input[type='color'] {
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.palette-item .icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 백업 목록 */
+.settings-backups {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.settings-backups .settings-row-text {
+  flex: none;
+}
+
+.backup-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper-bright);
+}
+
+.backup-item {
+  min-height: 52px;
+  padding: 6px 8px 6px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  border-top: 1px solid var(--paper-edge);
+}
+
+.backup-item:first-child {
+  border-top: none;
+}
+
+.backup-when {
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.backup-count {
+  flex: 1;
+  min-width: 140px;
+  color: var(--ink-soft);
+}
+
+.backup-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 즐겨찾기 가져오기 창을 띄우는 바탕. 창 전체를 덮는다 */
+.settings-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+}
+
+.settings-overlay .dialog-scrim {
+  position: absolute;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-switch,
+  .settings-switch::after {
+    transition: none;
+  }
+}
+
+.reduce-motion .settings-switch,
+.reduce-motion .settings-switch::after {
+  transition: none;
+}

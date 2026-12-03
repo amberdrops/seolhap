@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "library.schema.json",
+  "title": "설합 library.json",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "apps", "links"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "updatedAt": { "$ref": "#/$defs/timestamp" },
+    "apps": {
+      "type": "object",
+      "required": ["compartments"],
+      "properties": {
+        "compartments": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/compartment" } }
+      }
+    },
+    "links": {
+      "type": "object",
+      "required": ["categories"],
+      "properties": {
+        "categories": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/category" } }
+      }
+    }
+  },
+  "$defs": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "nullableTimestamp": { "anyOf": [{ "$ref": "#/$defs/timestamp" }, { "type": "null" }] },
+    "iconFile": { "anyOf": [{ "type": "string", "pattern": "^[a-z0-9_]+\\.png$" }, { "type": "null" }] },
+    "compartment": {
+      "type": "object",
+      "required": ["id", "name", "items"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^cmp_[a-z0-9]{6}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/appItem" } }
+      }
+    },
+    "appItem": {
+      "type": "object",
+      "required": ["id", "name", "target", "args", "workingDir", "icon", "customIcon", "addedAt", "lastLaunchedAt", "launchCount"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^app_[a-z0-9]{6}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "target": { "type": "string", "minLength": 3 },
+        "args": { "type": "string" },
+        "workingDir": { "type": "string" },
+        "icon": { "$ref": "#/$defs/iconFile" },
+        "customIcon": { "type": "boolean" },
+        "addedAt": { "$ref": "#/$defs/timestamp" },
+        "lastLaunchedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "launchCount": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "category": {
+      "type": "object",
+      "required": ["id", "name", "short", "color", "collapsed", "sort", "cards"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^cat_[a-z0-9]{6}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "short": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+        "collapsed": { "type": "boolean" },
+        "sort": { "enum": ["manual", "recent", "name"] },
+        "cards": { "type": "array", "items": { "$ref": "#/$defs/linkCard" } }
+      }
+    },
+    "linkCard": {
+      "type": "object",
+      "required": ["id", "title", "url", "memo", "badge", "icon", "browser", "pinned", "addedAt", "lastOpenedAt", "openCount"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^lnk_[a-z0-9]{6}$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "memo": { "type": "string", "maxLength": 200 },
+        "badge": { "type": "string", "minLength": 1, "maxLength": 2 },
+        "icon": { "$ref": "#/$defs/iconFile" },
+        "browser": { "enum": ["default", "edge", "chrome", "whale"] },
+        "pinned": { "type": "boolean" },
+        "addedAt": { "$ref": "#/$defs/timestamp" },
+        "lastOpenedAt": { "$ref": "#/$defs/nullableTimestamp" },
+        "openCount": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

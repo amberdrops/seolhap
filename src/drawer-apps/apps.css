@@ -1,0 +1,304 @@
+/* 앱 서랍의 내용: 칸막이로 나뉜 칸과 아이콘 격자.
+   모양과 치수는 reference/mockup.html의 "앱 서랍", 동작은 docs/02-ux-spec.md 3절. */
+
+/* 남는 높이를 다 차지하는 틀. 칸이 많아 최대 높이를 넘으면 이 안에서 스크롤한다 */
+.apps-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* 스크롤바가 칸을 가리지 않게 오른쪽 여백 쪽으로 뺀다 */
+  margin-right: -16px;
+  padding-right: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wood-divider) transparent;
+}
+
+.apps-content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.compartments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 칸이 하나뿐이면 서랍이 한 열 폭으로 좁아진다 (AppsDrawer의 `NARROW_WIDTH`) */
+.is-narrow .compartments {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 찾는 동안에는 칸을 그리지 않는다 */
+.compartments[hidden] {
+  display: none;
+}
+
+/* 칸: 칸막이(테두리)로 둘러싸인 어두운 나무. 링크 서랍의 카드 칸(links.css의 `.card-tray`)과 같은 모양이다
+   (2026-12-03 사용자 결정: "링크처럼 진한 나무 칸, 동일 디자인으로". 그 전에는 바닥과 같은 스웨이드 칸이었다).
+   칸 안의 글자(앱 이름, 넣기 단추)는 밝은 색이다. 호두나무 칸막이 그림(divider)은 쓰지 않는다 */
+.compartment {
+  min-width: 0;
+  padding: 10px 12px 12px;
+  border: 5px solid var(--wood-divider);
+  border-radius: 4px;
+  background: var(--surface-wood-wall);
+  box-shadow: inset 0 5px 10px rgba(20, 10, 5, 0.4);
+  color: var(--ink-on-dark);
+}
+
+/* 파일을 끌고 들어왔을 때 놓일 칸: 테두리가 밝아지고 나무가 조금 밝아진다 */
+.compartment.is-drop-target {
+  border-color: var(--ink-on-dark-soft);
+  background: linear-gradient(rgba(255, 240, 215, 0.14), rgba(255, 240, 215, 0.14)), var(--surface-wood-wall);
+}
+
+.compartment .compartment-add {
+  color: var(--ink-on-dark);
+}
+
+.compartment .compartment-add:hover {
+  background: rgba(255, 240, 215, 0.16);
+}
+
+.compartment.is-dragging {
+  opacity: 0.45;
+}
+
+/* 시안의 글줄 높이(15px 글자에 18px)에 맞춘다. 넣기 단추(28)는 이 줄보다 조금 커서 위아래로 2씩 넘친다 */
+.compartment-head {
+  height: 24px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 이름표. 두 번 누르면 이름을 고치고, 끌면 칸을 옮긴다 */
+.compartment-label {
+  min-width: 0;
+  max-width: 100%;
+  padding: 2px 8px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 4px;
+  background: var(--paper-label);
+  /* 칸의 밝은 글자색을 물려받지 않는다 (이름표는 종이다) */
+  color: var(--ink);
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: grab;
+  touch-action: none;
+}
+
+/* 황동 라벨꽂이 틀 (9분할, 가운데는 뚫림). 이름표의 테두리 자리에 얹고, 종이는 틀 밑으로 조금 들어간다.
+   틀 두께는 7로 줄여 그린다 (그림 그대로 10이면 글자 줄이 가려진다). 이름표 높이는 32가 된다 */
+.has-label-holder .compartment-label {
+  padding: 0 4px;
+  border: 7px solid transparent;
+  border-image: var(--asset-label-holder) var(--asset-label-holder-cut-top) var(--asset-label-holder-cut-right)
+    var(--asset-label-holder-cut-bottom) var(--asset-label-holder-cut-left) / 7px stretch;
+}
+
+.compartment-rename {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px;
+}
+
+/* 칸에 앱 넣기 단추. 바탕은 paper.css의 .icon-button */
+.compartment-add {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+/* 아이콘은 3열. 넘치면 아래로 줄이 늘어난다. 빈 칸에도 한 줄 높이를 둬서 놓을 자리가 보이게 한다 */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 82px;
+}
+
+.app-tile {
+  min-width: 0;
+  padding: 2px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: var(--tile-radius);
+  background: transparent;
+  touch-action: none;
+}
+
+/* 밝은 받침. 바닥 그림자로 서랍 바닥에 놓인 물건처럼 보이게 한다 */
+.app-icon {
+  position: relative;
+  flex: none;
+  width: var(--tile);
+  height: var(--tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--tile-radius);
+  background: var(--paper-bright);
+  box-shadow: var(--shadow-item);
+  color: var(--ink-label);
+}
+
+.app-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.app-tile:hover .app-icon {
+  background: #fff;
+}
+
+/* 아이콘 받침 그림 (낱장). 그림자는 그림의 모양을 따른다 */
+.has-icon-plate .app-icon,
+.has-icon-plate .app-tile:hover .app-icon {
+  border-radius: 0;
+  background: var(--asset-icon-plate) center / 100% 100% no-repeat;
+}
+
+.has-icon-plate .app-icon {
+  box-shadow: none;
+  filter: drop-shadow(0 3px 2px rgba(60, 35, 15, 0.32));
+}
+
+.has-icon-plate .app-tile:hover .app-icon {
+  filter: brightness(1.05) drop-shadow(0 3px 2px rgba(60, 35, 15, 0.32));
+}
+
+.app-tile:focus-visible {
+  box-shadow: none;
+}
+
+/* 키보드로 고른 아이콘 (방향키). 포커스가 검색창에 있어도 같은 테두리로 보인다 */
+.app-tile:focus-visible .app-icon,
+.app-tile.is-selected .app-icon {
+  box-shadow: var(--shadow-item), var(--focus-ring);
+}
+
+/* 찾는 동안에는 칸 구분 없이 한 격자로 보여 준다 (docs/02-ux-spec.md 5절) */
+.app-grid-wide {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.is-narrow .app-grid-wide {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.search-results .compartment-label {
+  cursor: default;
+}
+
+.apps-content > .search-none {
+  margin: 8px 0;
+}
+
+.app-name {
+  max-width: 100%;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 대상 파일이 없다: 아이콘을 흐리게 하고 작은 표시를 붙인다 */
+.app-tile.is-missing .app-icon img,
+.app-tile.is-missing .app-icon > svg:first-child {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.app-missing-mark {
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  color: var(--cat-brick);
+}
+
+/* 끄는 동안: 놓일 자리에는 흐리게, 포인터에는 따라다니는 그림 */
+.app-tile.is-dragging {
+  opacity: 0.35;
+}
+
+.compartments[data-dragging] {
+  cursor: grabbing;
+}
+
+.drag-ghost {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* 이미 있는 앱을 또 넣으려 했을 때 그 앱을 잠깐 흔든다 */
+@keyframes app-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+.app-tile.is-shaking {
+  animation: app-shake 0.45s ease-in-out;
+}
+
+.app-tile.is-shaking .app-icon {
+  box-shadow: var(--shadow-item), var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-tile.is-shaking {
+    animation: none;
+  }
+}
+
+/* 빈 상태의 쪽지 */
+.empty-note {
+  align-self: center;
+  margin: 4px 0 6px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+/* 빈 서랍의 쪽지 그림 (낱장, 220×140). 글은 그 위에 얹는다 */
+.has-empty-note .empty-note {
+  width: var(--asset-empty-note-w);
+  min-height: var(--asset-empty-note-h);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: var(--asset-empty-note) center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(0 2px 3px rgba(20, 10, 5, 0.35));
+}
+
+/* 설정의 "움직임 줄이기"를 켰을 때 (src/lib/motion.ts) */
+.reduce-motion .app-tile.is-shaking {
+  animation: none;
+}

@@ -1,0 +1,170 @@
+/* 색, 치수, 글꼴. 값은 reference/mockup.html과 docs/02-ux-spec.md에서 그대로 옮겼다.
+   치수는 화면 배율 100% 기준의 논리 픽셀이다. */
+
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../../assets/fonts/Pretendard-SemiBold.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../../assets/fonts/Pretendard-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* 글꼴. 기본 600, 강조 700. 글자는 15px보다 작게 쓰지 않는다. */
+  --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --weight: 600;
+  --weight-strong: 700;
+  --text: 15px;
+  --text-title: 20px;
+  --text-heading: 22px;
+
+  /* 글자색 */
+  --ink: #2b1d12; /* 기본 글자, 색 탭 위의 어두운 글자, 말풍선 바탕 */
+  --ink-wood: #3b2616; /* 종이 탭 위 글자 */
+  --ink-soft: #4a3322;
+  --ink-label: #5a4026;
+  --ink-mute: #7a6550; /* 입력창 안내 글자 */
+  --ink-on-dark: #f6f0e4; /* 나무와 색 탭 위의 밝은 글자 */
+  --ink-on-dark-soft: #d9cdb6;
+
+  /* 나무 (에셋이 없을 때의 CSS 표현. 에셋이 들어오면 7단계에서 바뀐다) */
+  --wood-wall: #5e3d26; /* 서랍 벽, 앞판, 가장자리 탭 */
+  --wood-floor: #caa077; /* 서랍 바닥 */
+  --wood-divider: #7a5236; /* 칸막이 */
+  --wood-wall-grain: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.08) 0 1px, transparent 1px 6px);
+  --wood-wall-grain-wide: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.07) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 11px);
+  --wood-floor-grain: repeating-linear-gradient(0deg, rgba(70, 40, 20, 0.09) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.06) 0 3px, transparent 3px 17px);
+
+  /* 나무와 종이의 면. 바탕은 CSS 표현이고, 에셋이 있으면 아래 `has-…` 규칙이 타일로 바꾼다 */
+  --surface-wood-wall: var(--wood-wall-grain), var(--wood-wall);
+  --surface-wood-wall-wide: var(--wood-wall-grain-wide), var(--wood-wall);
+  --surface-wood-floor: var(--wood-floor-grain), var(--wood-floor);
+  --surface-paper: var(--paper);
+
+  /* 황동 */
+  --brass: linear-gradient(90deg, #8a6a3c, #c9a96e 45%, #9c7a45);
+  --brass-edge: #a88655;
+  /* 탭을 두르는 황동 테두리 (2026-12-02 사용자 결정: 호두나무 탭 + 황동 테두리). 빛이 왼쪽 위에서 온다 */
+  --brass-rim: linear-gradient(165deg, #d9bf88, #a88655 38%, #8a6a3c 68%, #c2a167);
+  --tab-rim: 3px;
+
+  /* 종이 */
+  --paper: #efe6d4; /* 카드 몸통, 열리지 않은 쪽 탭 */
+  --paper-bright: #fbf8f2; /* 아이콘 받침, 검색창 */
+  --paper-face: #f8f3e6; /* 꺼낸 카드 앞면 */
+  --paper-shade: #e9dfcb;
+  --paper-edge: #cdbd9c;
+  --paper-label: #f6f0e4; /* 칸 이름표, 입력창 */
+  --paper-stack-a: #d9c39a;
+  --paper-stack-b: #cdb48a;
+
+  /* 카테고리 기본 색 8개. 노란색은 없다 (docs/02-ux-spec.md 4절) */
+  --cat-teal: #3e7a6f;
+  --cat-blue: #3d6b8c;
+  --cat-navy: #44617a;
+  --cat-purple: #6b5a8c;
+  --cat-plum: #8c4a6b;
+  --cat-brick: #a3563a;
+  --cat-olive: #5a7a3a;
+  --cat-taupe: #6b5440;
+  --focus-ring: 0 0 0 2px #3d6b8c;
+  /* 아랫변이 트인 테두리 (왼쪽, 오른쪽, 위, 두 윗모서리). 아래로 다른 것에 이어지는 탭에 쓴다 */
+  --focus-ring-open: -2px 0 0 #3d6b8c, 2px 0 0 #3d6b8c, 0 -2px 0 #3d6b8c, -2px -2px 0 #3d6b8c, 2px -2px 0 #3d6b8c;
+
+  /* 그림자. 움직이는 요소에는 큰 그림자를 걸지 않는다 (docs/03-architecture.md 10절) */
+  --shadow-tab-rest: -2px 2px 6px rgba(30, 20, 10, 0.25);
+  --shadow-tab-out: -5px 3px 10px rgba(30, 20, 10, 0.32);
+  --shadow-tab-column: -4px 2px 8px rgba(30, 20, 10, 0.25);
+  --shadow-drawer: -26px 12px 44px rgba(30, 20, 10, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  /* 진짜 창에서 서랍이 앞판 쪽으로 떨구는 그림자. 창 안(탭 열 폭 56)에서 사라진다 (wood.css의 .drawer-body::after) */
+  --shadow-drawer-cast: -12px 0 20px rgba(30, 20, 10, 0.4);
+  --shadow-drawer-inside: inset 8px 0 16px rgba(40, 22, 10, 0.38), inset 0 8px 14px rgba(40, 22, 10, 0.26),
+    inset 0 -8px 14px rgba(40, 22, 10, 0.26);
+  --shadow-handle: -3px 3px 6px rgba(30, 20, 10, 0.35);
+  --shadow-item: 0 3px 0 rgba(60, 35, 15, 0.18), 0 7px 12px rgba(40, 22, 10, 0.28);
+  --shadow-paper: 0 2px 3px rgba(20, 10, 5, 0.35);
+  --shadow-well: inset 0 4px 8px rgba(40, 22, 10, 0.28);
+  --shadow-bubble: 0 8px 20px rgba(20, 10, 5, 0.3);
+
+  /* 탭 창 */
+  --tab-height: 112px;
+  --tab-gap: 8px;
+  --tab-rest: 12px; /* 설정 6~24. 시안은 18이지만 스크롤바를 가려 12로 줄였다 */
+  --tab-out: 46px;
+  --tab-window-height: 232px; /* 112 × 2 + 8 */
+  --tab-offset-y: 96px;
+  --tab-radius-rest: 8px;
+  --tab-radius-out: 10px;
+
+  /* 서랍 창 */
+  --drawer-tab-column: 56px;
+  --drawer-body: 704px;
+  --drawer-width: 760px; /* 56 + 704 */
+  --drawer-apps-min-height: 360px;
+  --drawer-links-height: 820px;
+  --drawer-top-lead: 56px; /* 서랍 위쪽 = 탭 창 위쪽 − 56 */
+  --drawer-radius: 8px;
+  --drawer-wall: 22px; /* 벽 두께 (위아래) */
+  --drawer-front: 44px; /* 앞판 두께 (화면 안쪽) */
+  --handle-width: 16px;
+  --handle-height: 140px;
+  --search-height: 48px;
+
+  /* 앱 서랍 */
+  --tile: 54px;
+  --tile-radius: 12px;
+
+  /* 링크 서랍 */
+  --guide-row: 42px;
+  --card-row: 36px;
+  --card-stripe: 6px;
+  --card-tab-min: 96px;
+  --card-tab-max: 220px;
+  --card-tab-radius: 6px;
+  --card-slot-1: 150px;
+  --card-slot-2: 280px;
+  --card-slot-3: 410px;
+  --card-lift: 6px;
+
+  /* 움직임 */
+  --open-ms: 220ms;
+  /* 천천히 출발해 빨라졌다가 부드럽게 멈춘다. 처음부터 빠른 곡선(0.2, 0.8, 0.2, 1)은 60Hz에서 두 프레임에
+     절반을 넘게 가 버려, 서랍이 툭 튀어나온 뒤 느리게 마저 나오는 것으로 보였다 (8단계에서 화면을 찍어 확인) */
+  --open-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --close-ms: 160ms;
+  --close-ease: cubic-bezier(0.4, 0, 1, 1);
+  --tab-in-ms: 120ms;
+  --fade-ms: 80ms; /* 움직임 줄이기 */
+}
+
+/* ── 에셋 (docs/05-assets.md) ──
+   `src/lib/assets.ts`가 `assets/processed/`에 있는 파일마다 html에 `has-<id>`를 붙이고
+   `--asset-<id>`(주소), `-w`·`-h`(표시 크기), `-cut-<변>`·`-edge-<변>`(분할 테두리)을 넣는다.
+   타일은 여기서 면의 값만 바꾸고, 나머지 에셋은 그것을 그리는 규칙 옆에 `has-…` 규칙을 둔다. */
+:root.has-wood-wall {
+  --surface-wood-wall: var(--asset-wood-wall) 0 0 / var(--asset-wood-wall-w) var(--asset-wood-wall-h);
+  --surface-wood-wall-wide: var(--surface-wood-wall);
+}
+
+:root.has-wood-floor {
+  --surface-wood-floor: var(--asset-wood-floor) 0 0 / var(--asset-wood-floor-w) var(--asset-wood-floor-h);
+}
+
+:root.has-paper-tile {
+  --surface-paper: var(--asset-paper-tile) 0 0 / var(--asset-paper-tile-w) var(--asset-paper-tile-h);
+}
+
+/* ── 나무 종류 (설정의 `appearance.theme`) ──
+   assets.ts가 html에 `data-theme`을 붙인다. 위의 나무 색은 호두(walnut)의 것이다.
+   종류를 더하려면: `assets/manifest.json`의 `themes`에 id를 넣고, 에셋을 `assets/processed/<id>/`에 두고,
+   에셋이 없을 때 쓸 색을 여기에 `:root[data-theme='<id>'] { --wood-wall: …; --wood-floor: …; --wood-divider: …; }`로 적고,
+   `src/lib/assets.ts`의 `THEME_NAMES`에 이름을 넣는다. */

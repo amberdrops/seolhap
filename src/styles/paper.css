@@ -1,0 +1,408 @@
+/* 종이 표현. 에셋이 없을 때의 CSS 대체 표현이고, 카드와 탭은 4단계에서 채운다. */
+
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+}
+
+.paper-note {
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--paper-bright);
+  box-shadow: var(--shadow-paper);
+}
+
+/* 종이 위의 단추. 기본은 종이색, 권하는 쪽은 나무색 */
+.button {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.button:hover {
+  background: var(--paper-shade);
+}
+
+.button-primary {
+  border-color: var(--wood-wall);
+  background: var(--wood-wall);
+  color: var(--ink-on-dark);
+}
+
+.button-primary:hover {
+  background: var(--ink-wood);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* 데이터 파일을 읽지 못했을 때의 쪽지 (src/drawer/LibraryNotice.tsx) */
+.library-notice {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  user-select: text;
+  /* 낱말 가운데에서 줄을 바꾸지 않는다 */
+  word-break: keep-all;
+}
+
+section.library-notice {
+  padding: 16px 20px 20px;
+}
+
+.library-notice-title {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--weight-strong);
+}
+
+.library-notice strong {
+  overflow-wrap: anywhere;
+}
+
+.library-notice-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.library-notice-problem {
+  color: var(--cat-brick);
+  font-weight: var(--weight-strong);
+}
+
+/* 작은 그림 단추 (제목 줄의 더하기·메뉴, 칸에 앱 넣기). 두 서랍이 함께 쓴다 */
+.icon-button {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.icon-button:hover {
+  background: rgba(60, 35, 15, 0.12);
+}
+
+/* 지우기처럼 되돌릴 수 없는 일의 단추 */
+.button-danger {
+  border-color: var(--cat-brick);
+  background: var(--paper-bright);
+  color: var(--cat-brick);
+}
+
+.button-danger:hover {
+  background: var(--cat-brick);
+  color: #fff;
+}
+
+.text-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 2px solid var(--brass-edge);
+  border-radius: 8px;
+  background: var(--paper-label);
+  user-select: text;
+}
+
+/* 안내 글자도 대비 4.5:1을 넘는 색으로 (시안의 값) */
+.text-input::placeholder {
+  color: var(--ink-mute);
+  opacity: 1;
+}
+
+.text-input:focus-visible {
+  border-color: var(--cat-blue);
+  box-shadow: none;
+}
+
+/* 화면에는 보이지 않고 화면 낭독기만 읽는 글 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 검색창 (src/drawer/useSearch.tsx). 서랍 맨 위, 높이 48. 모양은 reference/mockup.html */
+.search-box {
+  flex: none;
+  height: var(--search-height);
+  padding: 0 8px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--brass-edge);
+  border-radius: 10px;
+  background: var(--paper-label);
+  box-shadow: 0 2px 4px rgba(40, 22, 10, 0.2);
+  color: var(--ink-soft);
+  cursor: text;
+}
+
+.search-box:focus-within {
+  border-color: var(--cat-blue);
+}
+
+.search-box > svg {
+  flex: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  user-select: text;
+}
+
+.search-input:focus-visible {
+  box-shadow: none;
+}
+
+.search-input::placeholder {
+  color: var(--ink-mute);
+  opacity: 1;
+}
+
+.search-clear {
+  width: 28px;
+  height: 28px;
+}
+
+/* 이 서랍을 여는 단축키 */
+.search-key {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--paper-shade);
+  color: var(--ink-soft);
+  line-height: 18px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+/* 다른 프로그램이 쓰고 있어 잡지 못한 단축키 */
+.search-key.is-off {
+  text-decoration: line-through;
+}
+
+/* 찾는 것이 이 서랍에 없을 때의 쪽지와 "다른 서랍에 N건 있어요" 단추 */
+.search-none {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.search-none .paper-note {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* 오른쪽 클릭 메뉴 (src/drawer/ContextMenu.tsx). 바깥을 누르면 닫히게 창 전체를 덮는 틀 위에 놓는다 */
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+}
+
+.menu {
+  position: fixed;
+  min-width: 180px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  background: var(--paper-bright);
+  box-shadow: var(--shadow-bubble);
+}
+
+.menu-item {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menu-item:hover:not(:disabled),
+.menu-item:focus-visible {
+  background: var(--paper-shade);
+  box-shadow: none;
+}
+
+.menu-item:disabled {
+  color: var(--ink-mute);
+  cursor: default;
+}
+
+.menu-item-danger:not(:disabled) {
+  color: var(--cat-brick);
+}
+
+/* 서랍 안의 물음 창 (src/drawer/NoteDialog.tsx). 서랍 바닥을 살짝 어둡게 덮고 쪽지를 가운데 놓는다 */
+.dialog-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(40, 22, 10, 0.4);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 420px;
+  max-height: 100%;
+  padding: 16px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  box-shadow: var(--shadow-bubble);
+  word-break: keep-all;
+}
+
+.dialog-title {
+  font-size: var(--text-title);
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dialog-body {
+  overflow-wrap: anywhere;
+}
+
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dialog-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dialog-options .button {
+  text-align: left;
+}
+
+.dialog-problem {
+  color: var(--cat-brick);
+  font-weight: var(--weight-strong);
+}
+
+.dialog-actions {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 한 줄 알림. 서랍 아래쪽에 잠깐 떴다 사라진다. 높이를 차지하지 않는다 */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  z-index: 10;
+  max-width: calc(100% - 48px);
+  padding: 8px 16px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--ink-on-dark);
+  box-shadow: var(--shadow-bubble);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.toast-error {
+  border-left: 6px solid var(--cat-brick);
+}
+
+/* 즐겨찾기 가져오기 (src/drawer-links/ImportDialog.tsx). 링크 서랍과 설정 창이 함께 쓴다 */
+
+.import-dialog {
+  max-width: 480px;
+}
+
+.import-list {
+  min-height: 0;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+
+.import-profile {
+  margin: 0;
+  padding: 8px 12px 10px;
+  border: 1px solid var(--paper-edge);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.import-profile legend {
+  padding: 0 6px;
+  font-weight: var(--weight-strong);
+}
+
+.import-group {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.import-group input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--wood-wall);
+}
+
+.import-group-name {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.import-group-count {
+  flex: none;
+  color: var(--ink-soft);
+}

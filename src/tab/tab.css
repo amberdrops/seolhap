@@ -1,0 +1,240 @@
+/* 탭 창. 탭 두 개가 화면 끝에 붙어 있고, 마우스가 올라온 탭만 나온다.
+   치수는 docs/02-ux-spec.md 1절, 모양은 reference/mockup.html의 "닫힌 상태". */
+
+/* 가장자리에 따라 달라지는 값. 왼쪽에 붙으면 좌우를 뒤집는다 (docs/02-ux-spec.md 2절).
+   탭 창은 뜰 때 Rust에 자리를 물어 `data-edge`를 붙인다 (src/tab/main.ts). */
+:root {
+  --tab-shift: calc(var(--tab-out) - var(--tab-rest));
+  --tab-corners-rest: var(--tab-radius-rest) 0 0 var(--tab-radius-rest);
+  --tab-corners-out: var(--tab-radius-out) 0 0 var(--tab-radius-out);
+}
+
+:root[data-edge='left'] {
+  --tab-shift: calc(var(--tab-rest) - var(--tab-out));
+  --tab-corners-rest: 0 var(--tab-radius-rest) var(--tab-radius-rest) 0;
+  --tab-corners-out: 0 var(--tab-radius-out) var(--tab-radius-out) 0;
+  --shadow-tab-rest: 2px 2px 6px rgba(30, 20, 10, 0.25);
+  --shadow-tab-out: 5px 3px 10px rgba(30, 20, 10, 0.32);
+}
+
+.tabs {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--tab-gap);
+  align-items: flex-end;
+}
+
+[data-edge='left'] .tabs {
+  right: auto;
+  left: 0;
+  align-items: flex-start;
+}
+
+/* 브라우저 모드에는 창이 없으니 시안과 같은 높이에 놓는다. */
+.browser-mode .tabs {
+  top: var(--tab-offset-y);
+}
+
+/* 탭은 처음부터 나온 두께(46)로 그리고, 쉬는 동안에는 쉬는 두께만 남기고 화면 끝 밖으로 밀어 둔다.
+   나오는 움직임을 transform으로만 만들기 위해서다 (docs/03-architecture.md 10절). */
+.edge-tab {
+  position: relative;
+  /* 탭 그림(::before)을 글자 뒤에 두려고 겹침 틀을 따로 만든다 */
+  isolation: isolate;
+  width: var(--tab-out);
+  height: var(--tab-height);
+  padding: 0;
+  border: none;
+  border-radius: var(--tab-corners-rest);
+  background: var(--surface-wood-wall);
+  box-shadow: var(--shadow-tab-rest);
+  color: var(--ink-on-dark);
+  font-weight: var(--weight-strong);
+  writing-mode: vertical-rl;
+  letter-spacing: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  touch-action: none;
+  transform: translateX(var(--tab-shift));
+  transition:
+    transform var(--tab-in-ms) ease-out,
+    border-radius var(--tab-in-ms) ease-out;
+}
+
+/* 설정에서 꺼 둔 탭 (`tab.show`). `display: flex`가 hidden을 이기지 않게 한다 */
+.edge-tab[hidden] {
+  display: none;
+}
+
+.edge-tab.is-out {
+  transform: none;
+  border-radius: var(--tab-corners-out);
+  box-shadow: var(--shadow-tab-out);
+}
+
+/* 탭 그림 (세로 3분할, 오른쪽 가장자리 기준). 위아래 끝은 그대로 두고 가운데만 늘린다.
+   그림자는 그림의 모양을 따른다. 왼쪽 가장자리에서는 그림만 좌우로 뒤집는다 (글자는 그대로) */
+.has-edge-tab .edge-tab,
+.has-edge-tab .edge-tab.is-out {
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* 황동 테두리는 그림에 들어 있다 (2026-12-03: 테두리가 든 탭 그림으로 바꿨다. 왼쪽·위·아래 세 변에만 있고
+   화면 끝 쪽 변에는 없다. 그 전에는 테두리 없는 나무 그림 뒤에 CSS로 그린 황동 판을 깔았다) */
+.has-edge-tab .edge-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--asset-edge-tab-edge-top) 0 var(--asset-edge-tab-edge-bottom);
+  border-image: var(--asset-edge-tab) var(--asset-edge-tab-cut-top) 0 var(--asset-edge-tab-cut-bottom) 0 fill /
+    var(--asset-edge-tab-edge-top) 0 var(--asset-edge-tab-edge-bottom) stretch;
+}
+
+/* 그림자는 그림의 모양을 따른다. 가려 두는 틀을 따로 두지 않으려고 탭 자체에 건다 */
+.has-edge-tab .edge-tab {
+  filter: drop-shadow(-2px 2px 3px rgba(30, 20, 10, 0.3));
+}
+
+.has-edge-tab[data-edge='left'] .edge-tab {
+  filter: drop-shadow(2px 2px 3px rgba(30, 20, 10, 0.3));
+}
+
+.has-edge-tab[data-edge='left'] .edge-tab::before {
+  transform: scaleX(-1);
+}
+
+/* 쉬는 상태에서는 글자 없이 나무 조각만 보인다. 이름은 aria-label로 읽힌다. */
+.tab-label,
+.tab-ring {
+  opacity: 0;
+  transition: opacity var(--fade-ms) linear;
+}
+
+.edge-tab.is-out .tab-label,
+.edge-tab.is-counting .tab-ring {
+  opacity: 1;
+}
+
+.tab-ring {
+  flex: none;
+}
+
+.tab-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+
+.tab-ring-track {
+  stroke: rgba(246, 240, 228, 0.3);
+}
+
+/* 반지름 8.5의 둘레는 53.4다. 머무는 시간이 다 차면 링도 다 찬다. */
+.tab-ring-fill {
+  stroke: var(--ink-on-dark);
+  stroke-linecap: round;
+  stroke-dasharray: 53.4;
+  stroke-dashoffset: 53.4;
+}
+
+.edge-tab.is-counting .tab-ring-fill {
+  animation: tab-ring-fill var(--dwell-ring-ms, 350ms) linear forwards;
+}
+
+@keyframes tab-ring-fill {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 처음 사용 안내 말풍선 (시안의 "닫힌 상태"). 서랍을 세 번 열 때까지, 탭이 나와 있는 동안만 보인다.
+   진짜 창에서는 안내가 남은 동안 Rust가 탭 창을 말풍선이 들어갈 만큼 넓혀 둔다 (placement.rs의 TAB_HINT_SPACE).
+   그림자는 창 밖으로 나가지 않을 만큼만 둔다 (14). 누를 것이 아니라서 마우스를 받지 않는다 */
+.tab-hint {
+  position: absolute;
+  right: calc(var(--tab-out) + 16px);
+  top: 12px;
+  width: 270px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--ink-on-dark-soft);
+  box-shadow: 0 4px 10px rgba(20, 10, 5, 0.3);
+  /* 시안의 줄 높이 (15px 글자에 18). 세 줄이면 말풍선 높이가 82다 */
+  line-height: 18px;
+  white-space: pre-line;
+  word-break: keep-all;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--fade-ms) linear,
+    visibility 0s linear var(--fade-ms);
+}
+
+.tab-hint.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* 링크 탭 옆에서는 그 탭의 높이에 맞춘다 (탭 위쪽에서 12 내려온 곳. 아래로 그림자까지 창 안에 든다: 132 + 82 + 14 ≤ 232) */
+.tab-hint[data-tab='links'] {
+  top: 132px;
+}
+
+/* 링크 탭만 켜 두었으면 그 탭이 첫 자리다 (탭 창의 높이가 112뿐이다: 12 + 82 + 14 ≤ 112) */
+[data-tabs='links'] .tab-hint[data-tab='links'] {
+  top: 12px;
+}
+
+.tab-hint-title {
+  color: var(--ink-on-dark);
+}
+
+[data-edge='left'] .tab-hint {
+  right: auto;
+  left: calc(var(--tab-out) + 16px);
+}
+
+/* 브라우저 모드에는 창이 없으니 시안의 자리와 그림자 그대로 둔다 */
+.browser-mode .tab-hint {
+  top: calc(var(--tab-offset-y) + 12px);
+  box-shadow: var(--shadow-bubble);
+}
+
+.browser-mode .tab-hint[data-tab='links'] {
+  top: calc(var(--tab-offset-y) + 132px);
+}
+
+.browser-mode[data-tabs='links'] .tab-hint[data-tab='links'] {
+  top: calc(var(--tab-offset-y) + 12px);
+}
+
+/* 위아래로 끄는 중 */
+.is-dragging .edge-tab {
+  cursor: ns-resize;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edge-tab {
+    transition: none;
+  }
+}
+
+/* 설정의 "움직임 줄이기"를 켰을 때 (src/lib/motion.ts) */
+.reduce-motion .edge-tab {
+  transition: none;
+}

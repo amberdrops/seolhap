@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "tab",
+  "description": "탭 창. 자기 명령과 이벤트만 쓴다. 데이터는 읽지도 바꾸지도 않는다.",
+  "windows": ["tab"],
+  "permissions": [
+    "core:default",
+    "allow-tab-pointer",
+    "allow-tab-get-offset",
+    "allow-tab-set-offset",
+    "allow-drawer-open",
+    "allow-anchor-get",
+    "allow-settings-get"
+  ]
+}

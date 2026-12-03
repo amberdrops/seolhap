@@ -1,0 +1,600 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-15T02:40:00Z",
+  "apps": {
+    "compartments": [
+      {
+        "id": "cmp_ujzde8",
+        "name": "문서작성",
+        "items": [
+          {
+            "id": "app_gxd6nc",
+            "name": "한글",
+            "target": "C:\\Program Files\\Example\\Hwp\\Hwp.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": "2026-11-14T08:10:00Z",
+            "launchCount": 42
+          },
+          {
+            "id": "app_f10epf",
+            "name": "엑셀",
+            "target": "C:\\Program Files\\Example\\Office\\EXCEL.EXE",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 17
+          },
+          {
+            "id": "app_91dhod",
+            "name": "문서합치기",
+            "target": "C:\\Program Files\\Example\\DocMerge\\docmerge.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 5
+          }
+        ]
+      },
+      {
+        "id": "cmp_zdoc9i",
+        "name": "연수운영",
+        "items": [
+          {
+            "id": "app_s0j8ht",
+            "name": "연수일정",
+            "target": "C:\\Program Files\\Example\\Schedule\\schedule.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 9
+          },
+          {
+            "id": "app_9lgmxg",
+            "name": "결과분석",
+            "target": "C:\\Program Files\\Example\\Report\\report.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 3
+          },
+          {
+            "id": "app_9edn58",
+            "name": "강사풀",
+            "target": "C:\\Program Files\\Example\\Pool\\pool.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 0
+          }
+        ]
+      },
+      {
+        "id": "cmp_1u33xt",
+        "name": "AI 도구",
+        "items": [
+          {
+            "id": "app_plpft7",
+            "name": "Claude",
+            "target": "C:\\Program Files\\Example\\Claude\\Claude.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": "2026-11-14T23:50:00Z",
+            "launchCount": 30
+          },
+          {
+            "id": "app_5v2seh",
+            "name": "작전실",
+            "target": "C:\\Program Files\\Example\\Privacy\\operator.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 4
+          },
+          {
+            "id": "app_60kvj5",
+            "name": "공주실록",
+            "target": "C:\\Program Files\\Example\\Sillok\\sillok.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 2
+          }
+        ]
+      },
+      {
+        "id": "cmp_0ce9uv",
+        "name": "자주 씀",
+        "items": [
+          {
+            "id": "app_w53efr",
+            "name": "계산기",
+            "target": "C:\\Windows\\System32\\calc.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 11
+          },
+          {
+            "id": "app_4edt2s",
+            "name": "화면캡처",
+            "target": "C:\\Windows\\System32\\SnippingTool.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 8
+          },
+          {
+            "id": "app_ywb3wk",
+            "name": "메모장",
+            "target": "C:\\Windows\\System32\\notepad.exe",
+            "args": "",
+            "workingDir": "",
+            "icon": null,
+            "customIcon": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastLaunchedAt": null,
+            "launchCount": 6
+          }
+        ]
+      }
+    ]
+  },
+  "links": {
+    "categories": [
+      {
+        "id": "cat_h5dnsi",
+        "name": "업무 시스템",
+        "short": "업무",
+        "color": "#3d6b8c",
+        "collapsed": true,
+        "sort": "manual",
+        "cards": [
+          {
+            "id": "lnk_pzz5fk",
+            "title": "업무포털",
+            "url": "https://portal.example.go.kr/",
+            "memo": "아침에 가장 먼저 여는 곳",
+            "badge": "업",
+            "icon": null,
+            "browser": "default",
+            "pinned": true,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": "2026-11-14T00:05:00Z",
+            "openCount": 120
+          },
+          {
+            "id": "lnk_2z9ri1",
+            "title": "K-에듀파인",
+            "url": "https://edufine.example.go.kr/",
+            "memo": "",
+            "badge": "K",
+            "icon": null,
+            "browser": "edge",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 64
+          },
+          {
+            "id": "lnk_9r0wyo",
+            "title": "나이스",
+            "url": "https://neis.example.go.kr/",
+            "memo": "",
+            "badge": "나",
+            "icon": null,
+            "browser": "edge",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 20
+          }
+        ]
+      },
+      {
+        "id": "cat_jfljoo",
+        "name": "연수 운영",
+        "short": "연수",
+        "color": "#a3563a",
+        "collapsed": true,
+        "sort": "manual",
+        "cards": [
+          {
+            "id": "lnk_a5lqsa",
+            "title": "연수원 누리집",
+            "url": "https://training.example.go.kr/",
+            "memo": "",
+            "badge": "연",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 15
+          },
+          {
+            "id": "lnk_j08xui",
+            "title": "구글 설문",
+            "url": "https://forms.google.com/",
+            "memo": "사전·사후 만족도 설문 양식",
+            "badge": "구",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": "2026-11-12T05:00:00Z",
+            "openCount": 12
+          },
+          {
+            "id": "lnk_6d39zz",
+            "title": "강사 섭외 시트",
+            "url": "https://docs.google.com/spreadsheets/",
+            "memo": "",
+            "badge": "강",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 7
+          }
+        ]
+      },
+      {
+        "id": "cat_zzg4zd",
+        "name": "AI · 커뮤니티",
+        "short": "AI",
+        "color": "#6b5a8c",
+        "collapsed": true,
+        "sort": "recent",
+        "cards": [
+          {
+            "id": "lnk_men2kh",
+            "title": "교행 위키",
+            "url": "https://wiki.example.kr/",
+            "memo": "",
+            "badge": "교",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 33
+          },
+          {
+            "id": "lnk_vdgaj8",
+            "title": "gaihub.net",
+            "url": "https://gaihub.net/",
+            "memo": "",
+            "badge": "g",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 21
+          },
+          {
+            "id": "lnk_gxbeny",
+            "title": "Claude",
+            "url": "https://claude.ai/",
+            "memo": "",
+            "badge": "C",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": "2026-11-14T23:00:00Z",
+            "openCount": 58
+          },
+          {
+            "id": "lnk_jqwx4h",
+            "title": "참고 자료 01",
+            "url": "https://example.com/ref/01",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_h5344t",
+            "title": "참고 자료 02",
+            "url": "https://example.com/ref/02",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_fjgvq4",
+            "title": "참고 자료 03",
+            "url": "https://example.com/ref/03",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_k7bn7x",
+            "title": "참고 자료 04",
+            "url": "https://example.com/ref/04",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_j8b7tf",
+            "title": "참고 자료 05",
+            "url": "https://example.com/ref/05",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_q7xkwo",
+            "title": "참고 자료 06",
+            "url": "https://example.com/ref/06",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_886vom",
+            "title": "참고 자료 07",
+            "url": "https://example.com/ref/07",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_pzom75",
+            "title": "참고 자료 08",
+            "url": "https://example.com/ref/08",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_wbbr4q",
+            "title": "참고 자료 09",
+            "url": "https://example.com/ref/09",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_mw2wxf",
+            "title": "참고 자료 10",
+            "url": "https://example.com/ref/10",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_ogo4mv",
+            "title": "참고 자료 11",
+            "url": "https://example.com/ref/11",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_n4a4wf",
+            "title": "참고 자료 12",
+            "url": "https://example.com/ref/12",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_hym4l1",
+            "title": "참고 자료 13",
+            "url": "https://example.com/ref/13",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_vfz3zf",
+            "title": "참고 자료 14",
+            "url": "https://example.com/ref/14",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_kkibj3",
+            "title": "참고 자료 15",
+            "url": "https://example.com/ref/15",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_j4wj99",
+            "title": "참고 자료 16",
+            "url": "https://example.com/ref/16",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_ibag7i",
+            "title": "참고 자료 17",
+            "url": "https://example.com/ref/17",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_1mnbqn",
+            "title": "참고 자료 18",
+            "url": "https://example.com/ref/18",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_s6puq8",
+            "title": "참고 자료 19",
+            "url": "https://example.com/ref/19",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_0idw37",
+            "title": "참고 자료 20",
+            "url": "https://example.com/ref/20",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          },
+          {
+            "id": "lnk_06i8j7",
+            "title": "참고 자료 21",
+            "url": "https://example.com/ref/21",
+            "memo": "",
+            "badge": "참",
+            "icon": null,
+            "browser": "default",
+            "pinned": false,
+            "addedAt": "2026-11-15T02:40:00Z",
+            "lastOpenedAt": null,
+            "openCount": 0
+          }
+        ]
+      }
+    ]
+  }
+}

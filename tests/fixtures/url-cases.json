@@ -1,0 +1,48 @@
+{
+  "//": "주소 정규화의 기준 예시. Rust(src-tauri/src/links/url.rs)와 브라우저 모드(src/lib/url.ts)가 같은 표로 테스트한다. 규칙은 docs/04-data-model.md 2절.",
+  "normalize": [
+    ["https://example.com", "https://example.com"],
+    ["https://example.com/", "https://example.com"],
+    ["HTTPS://Example.COM/Path/", "https://example.com/Path"],
+    ["http://example.com/a/b", "http://example.com/a/b"],
+    ["https://example.com/a/b/", "https://example.com/a/b"],
+    ["https://example.com/#top", "https://example.com"],
+    ["https://example.com/page#section-2", "https://example.com/page"],
+    ["https://example.com/search?q=Hello&lang=KO", "https://example.com/search?q=Hello&lang=KO"],
+    ["https://example.com/?q=1", "https://example.com?q=1"],
+    ["https://example.com/list/?page=2#top", "https://example.com/list?page=2"],
+    ["https://example.com/a?next=/b/", "https://example.com/a?next=/b/"],
+    ["https://Example.com:8443/", "https://example.com:8443"],
+    ["https://User:Pw@Example.com/", "https://User:Pw@example.com"],
+    ["  https://example.com/  ", "https://example.com"],
+    ["https://한글.example.kr/문서/", "https://한글.example.kr/문서"],
+    ["http://192.168.0.1/admin/", "http://192.168.0.1/admin"],
+    ["https://example.com?q=1", "https://example.com?q=1"],
+    ["example.com", null],
+    ["www.example.com/path", null],
+    ["ftp://example.com/file", null],
+    ["javascript:alert(1)", null],
+    ["file:///C:/Users/a.html", null],
+    ["chrome://settings", null],
+    ["https://", null],
+    ["https:///path", null],
+    ["https://exa mple.com/", null],
+    ["https://example.com/a b", null],
+    ["", null],
+    ["   ", null]
+  ],
+  "host": [
+    ["https://Portal.Example.go.kr/main", "portal.example.go.kr"],
+    ["https://example.com:8443/", "example.com"],
+    ["https://user:pw@example.com/", "example.com"],
+    ["http://192.168.0.1/admin", "192.168.0.1"],
+    ["https://[::1]:8080/", "[::1]"],
+    ["mailto:a@example.com", null]
+  ],
+  "stored": [
+    ["https://example.com/A/", "https://example.com/A/"],
+    ["  HTTPS://Example.com/A#x  ", "https://Example.com/A#x"],
+    ["Http://example.com", "http://example.com"],
+    ["ftp://example.com", null]
+  ]
+}

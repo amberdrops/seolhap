@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "anchors": {
+    "a1b2c3d4": { "monitor": "\\\\.\\DISPLAY1", "edge": "right", "offsetY": 96 }
+  },
+  "open": { "mode": "hover", "dwellMs": 500, "closeDelayMs": 400, "closeAfterLaunch": true, "launchClick": "single" },
+  "tab": { "restThickness": 12, "show": "both" },
+  "hotkeys": { "apps": "Ctrl+Alt+Space", "links": "Ctrl+Alt+L" },
+  "links": { "visiblePerCategory": 5, "colorMark": "stripe", "faceClip": "flower", "cardIcon": "site", "fetchFaviconOnline": false },
+  "behavior": { "hideOnFullscreen": true, "autostart": false, "reduceMotion": false, "sound": false },
+  "appearance": {
+    "theme": "walnut",
+    "palette": ["#3e7a6f", "#3d6b8c", "#44617a", "#6b5a8c", "#8c4a6b", "#a3563a", "#5a7a3a", "#6b5440"]
+  },
+  "hints": { "dwellHintShown": 0 }
+}

@@ -1,0 +1,439 @@
+/* 나무 표현. 바탕은 에셋이 없을 때의 CSS 표현이고, 에셋이 있으면 `has-<id>` 규칙이 바꿔 그린다
+   (src/lib/assets.ts, docs/05-assets.md). 타일은 tokens.css의 `--surface-…`가 바뀐다. */
+
+.wood-wall {
+  background: var(--surface-wood-wall);
+}
+
+.wood-wall-wide {
+  background: var(--surface-wood-wall-wide);
+}
+
+.wood-floor {
+  background: var(--surface-wood-floor);
+  box-shadow: var(--shadow-drawer-inside);
+}
+
+.brass {
+  background: var(--brass);
+}
+
+/* 손잡이 그림은 낱장이다. 길이는 서랍 틀이 정하므로 그 길이에 맞춰 늘린다. 그림자는 그림의 모양을 따른다 */
+.has-brass-handle .drawer-handle {
+  border-radius: 0;
+  background: var(--asset-brass-handle) center / 100% 100% no-repeat;
+  box-shadow: none;
+  filter: drop-shadow(-3px 3px 3px rgba(30, 20, 10, 0.35));
+}
+
+.has-brass-handle .drawer[data-edge='left'] .drawer-handle {
+  transform: scaleX(-1);
+}
+
+/* 서랍 틀: 탭 열 + 몸체. 창 폭과 같아서, 가장자리 쪽으로 제 폭만큼 밀면 창 밖으로 완전히 나간다. */
+.drawer {
+  /* 닫혔을 때 밀려나 있는 쪽. 오른쪽 가장자리면 오른쪽으로 */
+  --drawer-away: 100%;
+  position: relative;
+  flex: none;
+  width: var(--drawer-width);
+  height: 100%;
+  padding-left: var(--drawer-tab-column);
+  /* 닫힘: 가장자리 밖으로 밀려나 있다 */
+  transform: translateX(var(--drawer-away));
+  transition: transform var(--close-ms) var(--close-ease);
+  pointer-events: none;
+}
+
+/* 열림: 창 자체는 움직이지 않고 내용만 미끄러져 들어온다 (docs/02-ux-spec.md 2절) */
+.drawer[data-state='opening'],
+.drawer[data-state='open'] {
+  transform: none;
+  transition: transform var(--open-ms) var(--open-ease);
+  pointer-events: auto;
+}
+
+/* 서랍 안에서 다른 탭으로 바꿀 때는 미끄러지지 않고 그 자리에서 바뀐다 */
+.drawer[data-slide='off'] {
+  transition: none;
+}
+
+/* 왼쪽 가장자리에 붙였을 때는 틀을 좌우로 뒤집는다 (docs/02-ux-spec.md 2절): 탭 열과 앞판·손잡이가
+   오른쪽(화면 안쪽)으로 가고, 그림자도 반대쪽으로 진다. 서랍 안의 내용(검색창, 칸, 카드)은 뒤집지 않는다. */
+.drawer[data-edge='left'] {
+  --drawer-away: -100%;
+  --shadow-tab-column: 4px 2px 8px rgba(30, 20, 10, 0.25);
+  --shadow-drawer: 26px 12px 44px rgba(30, 20, 10, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --shadow-drawer-cast: 12px 0 20px rgba(30, 20, 10, 0.4);
+  --shadow-drawer-inside: inset -8px 0 16px rgba(40, 22, 10, 0.38), inset 0 8px 14px rgba(40, 22, 10, 0.26),
+    inset 0 -8px 14px rgba(40, 22, 10, 0.26);
+  --shadow-handle: 3px 3px 6px rgba(30, 20, 10, 0.35);
+  padding-left: 0;
+  padding-right: var(--drawer-tab-column);
+}
+
+.drawer[data-edge='left'] .drawer-tabs {
+  left: auto;
+  right: 0;
+  align-items: flex-start;
+}
+
+.drawer[data-edge='left'] .drawer-tab {
+  border-right: 1px solid var(--paper-edge);
+  border-left: none;
+  border-radius: 0 var(--tab-radius-out) var(--tab-radius-out) 0;
+}
+
+.drawer[data-edge='left'] .drawer-tab[aria-current='true'] {
+  border: none;
+}
+
+.drawer[data-edge='left'] .drawer-body {
+  padding: var(--drawer-wall) var(--drawer-front) var(--drawer-wall) 0;
+  border-radius: 0 var(--drawer-radius) var(--drawer-radius) 0;
+}
+
+.drawer[data-edge='left'] .drawer-handle {
+  left: auto;
+  right: -12px;
+}
+
+/* 움직임 줄이기: 미끄러짐 없이 짧은 페이드 */
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    transform: none;
+    opacity: 0;
+    transition: opacity var(--fade-ms) linear;
+  }
+
+  .drawer[data-state='opening'],
+  .drawer[data-state='open'] {
+    opacity: 1;
+    transition: opacity var(--fade-ms) linear;
+  }
+}
+
+/* 앱 서랍의 높이는 내용에 맞춘다 (최소 360). 서랍 틀이 재서 이 값을 바꿔 넣는다 */
+.drawer[data-kind='apps'] {
+  --drawer-height: 520px;
+}
+
+.drawer[data-kind='links'] {
+  --drawer-height: var(--drawer-links-height);
+}
+
+/* 서랍은 창의 가장자리 쪽에 붙는다. 서랍의 폭이 바뀔 때(앱 서랍: 칸이 하나뿐이면 좁다) 창이 따라오기 전의
+   한두 프레임에도 가장자리에서 떨어지지 않는다 */
+body.drawer-window #root {
+  display: flex;
+  justify-content: flex-end;
+}
+
+body.drawer-window #root:has(.drawer[data-edge='left']) {
+  justify-content: flex-start;
+}
+
+/* 브라우저 모드에는 창이 없으니 시안처럼 화면 오른쪽 끝, 위에서 40 내려온 곳에 놓는다 */
+.browser-mode body.drawer-window #root {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 40px;
+}
+
+.browser-mode body.drawer-window #root:has(.drawer[data-edge='left']) {
+  justify-content: flex-start;
+}
+
+.browser-mode .drawer {
+  height: var(--drawer-height);
+}
+
+/* 탭 열: 탭 두 개가 다 있다. 열린 쪽은 진한 나무, 다른 쪽은 밝은 종이 */
+.drawer-tabs {
+  position: absolute;
+  left: 0;
+  top: var(--drawer-top-lead);
+  width: var(--drawer-tab-column);
+  display: flex;
+  flex-direction: column;
+  gap: var(--tab-gap);
+  align-items: flex-end;
+}
+
+.drawer-tab {
+  width: var(--tab-out);
+  height: var(--tab-height);
+  padding: 0;
+  border: 1px solid var(--paper-edge);
+  border-right: none;
+  border-radius: var(--tab-radius-out) 0 0 var(--tab-radius-out);
+  background: var(--paper);
+  color: var(--ink-wood);
+  writing-mode: vertical-rl;
+  letter-spacing: 3px;
+}
+
+.drawer-tab[aria-current='true'] {
+  width: var(--drawer-tab-column);
+  border: none;
+  background: var(--wood-wall);
+  color: var(--ink-on-dark);
+  font-weight: var(--weight-strong);
+  box-shadow: var(--shadow-tab-column);
+}
+
+/* 벽 타일이 있으면 열린 쪽 탭도 같은 나무로 그린다 */
+.has-wood-wall:not(.has-edge-tab) .drawer-tab[aria-current='true'] {
+  background: var(--surface-wood-wall);
+}
+
+/* 벽 타일이 있으면 두 탭 모두 호두나무로 그리고 바깥 세 변에 황동 테두리를 두른다 (2026-12-02 사용자 결정.
+   시안 다섯 가지를 견줘 "호두나무 + 황동 테두리"를 골랐다. 그 전에는 닫힌 쪽 탭이 스웨이드였는데, 탭 열에
+   나무·스웨이드·황동 손잡이 세 재질이 모여 어수선했다). 닫힌 쪽 탭은 같은 나무를 조금 밝게 한다.
+   글자는 둘 다 밝은 색이다 (밝게 한 나무의 평균색 기준 대비 5.9:1). */
+.has-wood-wall:not(.has-edge-tab) .drawer-tab {
+  position: relative;
+}
+
+.has-wood-wall:not(.has-edge-tab) .drawer-tab:not([aria-current='true']) {
+  border: none;
+  background: linear-gradient(rgba(255, 240, 215, 0.2), rgba(255, 240, 215, 0.2)), var(--surface-wood-wall);
+  color: var(--ink-on-dark);
+  box-shadow:
+    inset calc(var(--tab-rim) + 1px) 0 0 rgba(40, 25, 10, 0.4),
+    inset 0 calc(var(--tab-rim) + 1px) 0 rgba(40, 25, 10, 0.35),
+    inset 0 calc(-1px - var(--tab-rim)) 0 rgba(40, 25, 10, 0.35),
+    inset -6px 0 8px -6px rgba(20, 10, 5, 0.5),
+    -2px 2px 5px rgba(30, 20, 10, 0.25);
+}
+
+.has-wood-wall:not(.has-edge-tab) .drawer-tab[aria-current='true'] {
+  box-shadow:
+    inset calc(var(--tab-rim) + 1px) 0 0 rgba(40, 25, 10, 0.4),
+    inset 0 calc(var(--tab-rim) + 1px) 0 rgba(40, 25, 10, 0.35),
+    inset 0 calc(-1px - var(--tab-rim)) 0 rgba(40, 25, 10, 0.35),
+    var(--shadow-tab-column);
+}
+
+/* 황동 테두리: 탭의 둥근 모서리를 따라 바깥 세 변만 칠한다 (서랍 쪽 변은 틀에 붙어 있다).
+   안쪽을 뚫은 고리 모양이라 탭 위에 얹어도 글자를 가리지 않는다 */
+.has-wood-wall:not(.has-edge-tab) .drawer-tab::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: var(--tab-rim) 0 var(--tab-rim) var(--tab-rim);
+  border-radius: inherit;
+  background: var(--brass-rim);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.has-wood-wall:not(.has-edge-tab) .drawer[data-edge='left'] .drawer-tab::after {
+  padding: var(--tab-rim) var(--tab-rim) var(--tab-rim) 0;
+}
+
+.has-wood-wall:not(.has-edge-tab) .drawer[data-edge='left'] .drawer-tab:not([aria-current='true']) {
+  box-shadow:
+    inset calc(-1px - var(--tab-rim)) 0 0 rgba(40, 25, 10, 0.4),
+    inset 0 calc(var(--tab-rim) + 1px) 0 rgba(40, 25, 10, 0.35),
+    inset 0 calc(-1px - var(--tab-rim)) 0 rgba(40, 25, 10, 0.35),
+    inset 6px 0 8px -6px rgba(20, 10, 5, 0.5),
+    2px 2px 5px rgba(30, 20, 10, 0.25);
+}
+
+.has-wood-wall:not(.has-edge-tab) .drawer[data-edge='left'] .drawer-tab[aria-current='true'] {
+  box-shadow:
+    inset calc(-1px - var(--tab-rim)) 0 0 rgba(40, 25, 10, 0.4),
+    inset 0 calc(var(--tab-rim) + 1px) 0 rgba(40, 25, 10, 0.35),
+    inset 0 calc(-1px - var(--tab-rim)) 0 rgba(40, 25, 10, 0.35),
+    var(--shadow-tab-column);
+}
+
+/* 탭 그림(edge-tab: 호두나무 + 황동 테두리)이 있으면 탭 열의 두 탭도 그 그림으로 그린다 (세로 3분할).
+   화면 끝의 탭(src/tab/tab.css)과 같은 그림이다. 테두리가 없는 변이 서랍 쪽이고, 닫힌 쪽 탭은 조금 밝게 한다.
+   위의 CSS 테두리(`:not(.has-edge-tab)`)는 벽 타일만 있고 탭 그림이 없을 때 쓴다 (2026-12-03) */
+.has-edge-tab .drawer-tab,
+.has-edge-tab .drawer-tab[aria-current='true'],
+.has-edge-tab .drawer[data-edge='left'] .drawer-tab {
+  position: relative;
+  /* 그림(::before)을 글자 뒤에 두려고 겹침 틀을 따로 만든다 */
+  isolation: isolate;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-on-dark);
+}
+
+.has-edge-tab .drawer-tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--asset-edge-tab-edge-top) 0 var(--asset-edge-tab-edge-bottom);
+  border-image: var(--asset-edge-tab) var(--asset-edge-tab-cut-top) 0 var(--asset-edge-tab-cut-bottom) 0 fill /
+    var(--asset-edge-tab-edge-top) 0 var(--asset-edge-tab-edge-bottom) stretch;
+  filter: drop-shadow(-2px 2px 3px rgba(30, 20, 10, 0.3));
+  pointer-events: none;
+}
+
+.has-edge-tab .drawer-tab:not([aria-current='true'])::before {
+  filter: brightness(1.18) drop-shadow(-2px 2px 3px rgba(30, 20, 10, 0.25));
+}
+
+.has-edge-tab .drawer[data-edge='left'] .drawer-tab::before {
+  transform: scaleX(-1);
+}
+
+.drawer-body {
+  position: relative;
+  /* 서랍 폭에서 탭 열을 뺀 나머지 (시안: 760 − 56 = 704). 앱 서랍이 좁아지면 따라 좁아진다 */
+  width: calc(var(--drawer-width) - var(--drawer-tab-column));
+  height: 100%;
+  padding: var(--drawer-wall) 0 var(--drawer-wall) var(--drawer-front);
+  border-radius: var(--drawer-radius) 0 0 var(--drawer-radius);
+  /* 진짜 창은 서랍과 크기가 같아서 둘레에 그림자가 번질 자리가 없다 (탭 열 쪽 56뿐이다).
+     시안의 큰 그림자는 창의 위·아래·왼쪽 끝에서 잘려 보이므로, 윗면의 밝은 선만 남기고
+     바닥에 떨구는 그림자는 아래 ::after가 앞판 쪽으로만 그린다 */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* 앞판이 바닥에 떨구는 그림자. 위아래 끝에서 28 안쪽까지만 드리워 창 끝에 닿기 전에 사라진다 */
+.drawer-body::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 28px;
+  bottom: 28px;
+  width: 20px;
+  box-shadow: var(--shadow-drawer-cast);
+  pointer-events: none;
+}
+
+.drawer[data-edge='left'] .drawer-body::after {
+  left: auto;
+  right: 0;
+}
+
+/* 브라우저 모드에는 창이 없어 잘릴 일이 없으니 시안의 그림자 그대로 그린다 */
+.browser-mode .drawer-body {
+  box-shadow: var(--shadow-drawer);
+}
+
+.browser-mode .drawer-body::after {
+  content: none;
+}
+
+/* 서랍 틀 (9분할). 벽 두께는 그대로 두고 그림을 그 두께에 맞춰 얹는다 (그림의 벽은 네 변이 같은 두께지만
+   서랍은 위아래 22, 앞판 44다). 가장자리 쪽 벽은 화면 밖이라 그리지 않는다. 가운데는 뚫려 있어 바닥이 보인다 */
+.has-drawer-frame .drawer-body {
+  background: none;
+}
+
+.has-drawer-frame .drawer-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-style: solid;
+  border-color: transparent;
+  border-width: var(--drawer-wall) 0 var(--drawer-wall) var(--drawer-front);
+  border-image: var(--asset-drawer-frame) var(--asset-drawer-frame-cut-top) var(--asset-drawer-frame-cut-right)
+    var(--asset-drawer-frame-cut-bottom) var(--asset-drawer-frame-cut-left) / var(--drawer-wall) 0 var(--drawer-wall)
+    var(--drawer-front) stretch;
+  pointer-events: none;
+}
+
+/* 왼쪽 가장자리에서는 그림을 좌우로 뒤집는다 (앞판이 오른쪽에 온다) */
+.has-drawer-frame .drawer[data-edge='left'] .drawer-body::before {
+  transform: scaleX(-1);
+}
+
+/* 앞판(화면 안쪽 면)의 황동 손잡이. 장식이다. 세로 자리와 길이는 서랍 틀이 정한다 (src/drawer/handle.ts) */
+.drawer-handle {
+  position: absolute;
+  left: -12px;
+  width: var(--handle-width);
+  height: var(--handle-height);
+  border-radius: 8px;
+  box-shadow: var(--shadow-handle);
+}
+
+.drawer-inside {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.drawer-head {
+  flex: none;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.drawer-title {
+  font-size: var(--text-heading);
+  font-weight: var(--weight-strong);
+  line-height: 30px;
+}
+
+.drawer-head-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawer-count {
+  color: var(--ink-soft);
+}
+
+/* 고정 단추(압정). 눌러 두면 마우스가 나가도 닫히지 않는다 */
+.pin-button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.pin-button:hover {
+  background: rgba(60, 35, 15, 0.12);
+}
+
+.pin-button[aria-pressed='true'] {
+  background: var(--wood-wall);
+  color: var(--ink-on-dark);
+}
+
+/* 설정의 "움직임 줄이기"를 켰을 때 (src/lib/motion.ts가 html에 붙인다). OS의 동작 줄이기와 같은 모습이다 */
+.reduce-motion .drawer {
+  transform: none;
+  opacity: 0;
+  transition: opacity var(--fade-ms) linear;
+}
+
+.reduce-motion .drawer[data-state='opening'],
+.reduce-motion .drawer[data-state='open'] {
+  opacity: 1;
+  transition: opacity var(--fade-ms) linear;
+}
