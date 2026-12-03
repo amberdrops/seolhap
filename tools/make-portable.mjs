@@ -11,10 +11,10 @@
 //
 // 결과: src-tauri/target/release/bundle/portable/seolhap-portable-<버전>/ 과 같은 이름의 .zip
 
-import { execFileSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { crc32, deflateRawSync } from 'node:zlib';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const exe = resolve(process.argv[2] ?? join(root, 'src-tauri', 'target', 'release', 'seolhap.exe'));
@@ -75,10 +75,64 @@ writeFileSync(
   ]),
 );
 
-// Windows에 들어 있는 tar(bsdtar)는 확장자를 보고 zip으로 묶는다.
-// Git의 tar가 PATH의 앞에 있으면 zip을 만들지 못하므로 Windows 것을 경로로 부른다.
-const tar = join(process.env.SystemRoot ?? 'C:\\Windows', 'System32', 'tar.exe');
-execFileSync(tar, ['-a', '-c', '-f', zip, '-C', outDir, name], { stdio: 'inherit' });
+// zip은 직접 묶는다 (바깥 도구를 부르지 않는다).
+// 전에는 Windows에 들어 있는 tar로 묶었는데, GitHub의 빌드 PC에서는 그 tar가 한글 파일 이름을 묶다가
+// 죽었다 (종료 코드 0xC0000005. 한국어 Windows에서는 됐다). 파일 이름은 UTF-8로 적고 그 표시(비트 11)를 켠다.
+function makeZip(target, base, top) {
+  const entries = [];
+  const walk = (dir, inZip) => {
+    entries.push({ name: `${inZip}/`, data: null });
+    for (const item of readdirSync(dir, { withFileTypes: true })) {
+      if (item.isDirectory()) walk(join(dir, item.name), `${inZip}/${item.name}`);
+      else entries.push({ name: `${inZip}/${item.name}`, data: readFileSync(join(dir, item.name)) });
+    }
+  };
+  walk(join(base, top), top);
+
+  // 날짜와 시각은 MS-DOS 형식이다 (2초 단위).
+  const now = new Date();
+  const time = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const date = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+  const parts = [];
+  const central = [];
+  let offset = 0;
+  for (const { name, data } of entries) {
+    const file = Buffer.from(name, 'utf8');
+    const packed = data ? deflateRawSync(data, { level: 9 }) : Buffer.alloc(0);
+    const sum = data ? crc32(data) : 0;
+    const head = Buffer.alloc(30);
+    head.writeUInt32LE(0x04034b50, 0);
+    head.writeUInt16LE(20, 4); // 푸는 데 필요한 판: 2.0
+    head.writeUInt16LE(0x0800, 6); // 이름이 UTF-8이다
+    head.writeUInt16LE(data ? 8 : 0, 8); // deflate, 폴더는 그대로
+    head.writeUInt16LE(time, 10);
+    head.writeUInt16LE(date, 12);
+    head.writeUInt32LE(sum, 14);
+    head.writeUInt32LE(packed.length, 18);
+    head.writeUInt32LE(data ? data.length : 0, 22);
+    head.writeUInt16LE(file.length, 26);
+    parts.push(head, file, packed);
+
+    const item = Buffer.alloc(46);
+    item.writeUInt32LE(0x02014b50, 0);
+    item.writeUInt16LE(20, 4);
+    item.writeUInt16LE(20, 6);
+    head.copy(item, 8, 6, 30); // 표시, 방식, 시각, 날짜, CRC, 크기 둘, 이름 길이, 덧붙임 길이
+    item.writeUInt32LE(data ? 0x20 : 0x10, 38); // 파일 / 폴더
+    item.writeUInt32LE(offset, 42);
+    central.push(item, file);
+    offset += head.length + file.length + packed.length;
+  }
+  const directory = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(entries.length, 8);
+  end.writeUInt16LE(entries.length, 10);
+  end.writeUInt32LE(directory.length, 12);
+  end.writeUInt32LE(offset, 16);
+  writeFileSync(target, Buffer.concat([...parts, directory, end]));
+}
+makeZip(zip, outDir, name);
 
 const mb = (bytes) => `${(bytes / 1024 / 1024).toFixed(1)}MB`;
 console.log(`폴더: ${folder}`);
