@@ -19,10 +19,12 @@
 
 Windows 10, 11에서 씁니다. 관리자 권한은 필요하지 않습니다 (현재 사용자에게만 설치합니다).
 
-- **설치 파일**: `설합_0.1.0_x64-setup.exe`를 실행합니다.
+[Releases](https://github.com/amberdrops/seolhap/releases)에서 받습니다.
+
+- **설치 파일**: `seolhap_0.1.0_x64-setup.exe`를 실행합니다.
 - **설치 없이 쓰기**: `seolhap-portable-0.1.0.zip`을 풀어 `seolhap.exe`를 실행합니다. 데이터는 실행파일 옆의 `data` 폴더에 저장됩니다.
 
-두 파일은 아래 "직접 빌드하기"로 만듭니다.
+서명하지 않은 프로그램이라 처음 실행할 때 Windows가 "PC 보호" 창을 띄울 수 있습니다. "추가 정보"를 누르면 "실행" 단추가 나옵니다.
 
 화면을 그리는 데 WebView2 런타임을 씁니다. Windows 11에는 들어 있고, 없는 PC에서는 설치 파일이 내려받습니다.
 
