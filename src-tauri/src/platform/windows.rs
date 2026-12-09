@@ -12,7 +12,7 @@ use windows::Win32::Foundation::{HWND, LPARAM, LRESULT, RECT, WPARAM};
 use windows::Win32::UI::Shell::{DefSubclassProc, RemoveWindowSubclass, SHQueryUserNotificationState, SetWindowSubclass};
 use windows::Win32::UI::WindowsAndMessaging::{
   GetClassNameW, GetForegroundWindow, GetWindowLongW, GetWindowRect, GetWindowThreadProcessId, SetForegroundWindow, SetWindowLongW,
-  SetWindowPos, GWL_EXSTYLE, GWL_STYLE, HWND_TOPMOST, STYLESTRUCT, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, WM_NCDESTROY,
+  SetWindowPos, GWL_EXSTYLE, GWL_STYLE, HWND_TOPMOST, STYLESTRUCT, SWP_FRAMECHANGED, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SWP_NOZORDER, WM_NCACTIVATE, WM_NCDESTROY,
   WM_STYLECHANGING, WS_CAPTION, WS_EX_APPWINDOW, WS_EX_TOOLWINDOW, WS_MAXIMIZEBOX, WS_MINIMIZEBOX, WS_POPUP, WS_SYSMENU, WS_THICKFRAME,
 };
 
@@ -82,12 +82,17 @@ const FRAME_SUBCLASS_ID: usize = 0x5e01;
 const FRAME_STYLES: u32 = WS_CAPTION.0 | WS_THICKFRAME.0 | WS_SYSMENU.0 | WS_MINIMIZEBOX.0 | WS_MAXIMIZEBOX.0;
 
 /// 창 스타일이 바뀌려 할 때 창틀 표시를 빼고 받아들인다 (`plain_frame`이 건다).
+///
+/// 포커스를 얻거나 잃을 때(`WM_NCACTIVATE`)는 창틀을 다시 그리지 않게 한다 (`lparam`이 -1이면 그리지 않는다).
+/// 그냥 두면 Windows가 창틀 표시를 뗀 창에도 왼쪽 위에 "설합" 제목 줄을 그린다. 단축키로 연 서랍에서 보였다.
 unsafe extern "system" fn strip_frame_styles(hwnd: HWND, message: u32, wparam: WPARAM, lparam: LPARAM, id: usize, _data: usize) -> LRESULT {
   if message == WM_STYLECHANGING && wparam.0 as i32 == GWL_STYLE.0 {
     let change = lparam.0 as *mut STYLESTRUCT;
     if !change.is_null() {
       unsafe { (*change).styleNew = ((*change).styleNew & !FRAME_STYLES) | WS_POPUP.0 };
     }
+  } else if message == WM_NCACTIVATE {
+    return unsafe { DefSubclassProc(hwnd, message, wparam, LPARAM(-1)) };
   } else if message == WM_NCDESTROY {
     let _ = unsafe { RemoveWindowSubclass(hwnd, Some(strip_frame_styles), id) };
   }

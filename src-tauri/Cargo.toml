@@ -1,6 +1,6 @@
 [package]
 name = "seolhap"
-version = "1.0.0"
+version = "1.0.1"
 description = "설합 — 화면 가장자리에서 꺼내 쓰는 서랍 런처"
 authors = ["Ally Hyerim Lee(알리)"]
 license = ""
